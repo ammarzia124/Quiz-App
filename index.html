@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Quiz App</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main id="quiz-app">
+      <section id="category-screen" class="screen glass-card">
+        <h2 class="screen-title">
+          <i class="fas fa-compass"></i> choose your path
+        </h2>
+        <div class="category-grid" id="category-grid"></div>
+        <div class="high-score-mini">
+          <i class="fas fa-trophy"></i> <span id="high-score-mini">0</span>
+        </div>
+      </section>
+
+      <section id="quiz-screen" class="screen hidden">
+        <div class="glass-card quiz-card">
+          <div class="quiz-header">
+            <div class="progress-container">
+              <div
+                id="progress-fill"
+                class="progress-fill"
+                style="width: 0%"
+              ></div>
+            </div>
+            <div class="meta-row">
+              <span id="question-counter" class="meta-badge"
+                ><i class="fas fa-question"></i> <span>1/10</span></span
+              >
+              <span id="timer-display" class="meta-badge timer"
+                ><i class="fas fa-hourglass-half"></i> <span>15s</span></span
+              >
+              <span id="score-badge" class="meta-badge"
+                ><i class="fas fa-star"></i> <span>0</span></span
+              >
+            </div>
+          </div>
+
+          <div id="question-wrapper" class="question-wrapper">
+            <h3 id="question-text" class="question-text">Loading...</h3>
+            <div id="options-container" class="options-container"></div>
+          </div>
+
+          <div class="action-row">
+            <button id="quit-btn" class="glass-btn quit-btn">
+              <i class="fas fa-times"></i> quit
+            </button>
+            <button id="next-btn" class="glass-btn next-btn" disabled>
+              next <i class="fas fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section id="result-screen" class="screen hidden">
+        <div class="glass-card result-card">
+          <h2 class="result-title">
+            <i class="fas fa-flag-checkered"></i> quiz completed
+          </h2>
+          <div id="final-score" class="final-score">0 / 0</div>
+          <div id="final-percentage" class="final-percentage">0%</div>
+
+          <div class="stats-grid">
+            <div class="stat-item">
+              <i class="fas fa-check-circle"></i>
+              <span id="correct-count">0</span> correct
+            </div>
+            <div class="stat-item">
+              <i class="fas fa-times-circle"></i>
+              <span id="wrong-count">0</span> wrong
+            </div>
+            <div class="stat-item">
+              <i class="fas fa-clock"></i> <span id="avg-time">0s</span> avg
+            </div>
+            <div class="stat-item">
+              <i class="fas fa-bolt"></i>
+              <span id="fastest-answer">0s</span> fastest
+            </div>
+          </div>
+
+          <div class="breakdown-container">
+            <h4><i class="fas fa-list"></i> breakdown</h4>
+            <div id="answer-breakdown" class="answer-breakdown"></div>
+          </div>
+
+          <div class="highscore-row">
+            <span class="highscore-label"
+              ><i class="fas fa-crown"></i> high score</span
+            >
+            <span id="highscore-display" class="highscore-value">0</span>
+          </div>
+          <div class="result-actions">
+            <button id="restart-btn" class="glass-btn restart">
+              <i class="fas fa-redo-alt"></i> new game
+            </button>
+            <button id="share-btn" class="glass-btn share">
+              <i class="fas fa-share-alt"></i> share
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>
